@@ -75,4 +75,8 @@
     <string name="toggle_swl_add">啟用鎖定畫面顯示</string>
     <string name="toggle_swl_remove">停用鎖定畫面顯示</string>
     <string name="swl_note">在本應用自身啟用鎖定畫面顯示的狀態下，若模組設為"不顯示"後它不再出現在鎖定畫面上則成功。</string>
+    <!-- 安裝來源 -->
+    <string name="section_install_source">■ 安裝來源</string>
+    <string name="install_source_note">用於驗證 SpoofInstaller。顯示本應用透過 API 看到的安裝來源。如果模組替換了查詢的回傳值，這裡顯示的值會隨之改變。installing 是實際執行安裝的應用，initiating 是發起安裝的應用，originating 是 APK 的來源。</string>
+    <string name="install_source_api30">詳細資訊 (getInstallSourceInfo) 在 Android 11 以上版本顯示</string>
 </resources>

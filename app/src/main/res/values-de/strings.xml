@@ -75,4 +75,8 @@
     <string name="toggle_swl_add">Anzeige auf Sperrbildschirm aktivieren</string>
     <string name="toggle_swl_remove">Anzeige auf Sperrbildschirm deaktivieren</string>
     <string name="swl_note">Wenn die Anzeige auf dem Sperrbildschirm in dieser App selbst aktiviert ist: Erfolg, wenn ein Modul auf "Nicht anzeigen" sie vom Sperrbildschirm fernhält.</string>
+    <!-- Installationsquelle -->
+    <string name="section_install_source">■ Installationsquelle</string>
+    <string name="install_source_note">Zur Überprüfung von SpoofInstaller. Zeigt die Installationsquelle, die diese App über die API sieht. Ändert ein Modul die Antwort, ändern sich die Werte hier. installing ist die App, die installiert hat, initiating die App, die den Vorgang gestartet hat, originating die Herkunft der APK.</string>
+    <string name="install_source_api30">Details (getInstallSourceInfo) werden unter Android 11 und neuer angezeigt</string>
 </resources>

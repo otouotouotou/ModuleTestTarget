@@ -75,4 +75,11 @@
     <string name="toggle_swl_add">Enable show on lock screen</string>
     <string name="toggle_swl_remove">Disable show on lock screen</string>
     <string name="swl_note">With this app\'s own show-on-lock enabled, success if a module set to "Don\'t show" keeps it off the lock screen.</string>
+    <!-- Install source -->
+    <string name="section_install_source">■ Install source</string>
+    <string name="install_source_note">For verifying SpoofInstaller. Shows the install source this app itself sees through the API. If a module rewrites the answer, the values here change. installing is the app that performed the install, initiating is the app that started it, originating is where the APK came from.</string>
+    <string name="install_source_api30">Details (getInstallSourceInfo) are shown on Android 11 and later</string>
+    <string name="section_keyboard">■ Fullscreen keyboard test</string>
+    <string name="keyboard_hint">Tap to type</string>
+    <string name="keyboard_note">This field does not forbid the fullscreen keyboard (extract UI). In landscape, a supporting keyboard takes over the whole screen. For checking fullscreen-keyboard disabling.</string>
 </resources>

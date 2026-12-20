@@ -75,4 +75,8 @@
     <string name="toggle_swl_add">启用锁屏显示</string>
     <string name="toggle_swl_remove">禁用锁屏显示</string>
     <string name="swl_note">在本应用自身启用锁屏显示的状态下，若模块设为"不显示"后它不再出现在锁屏上则成功。</string>
+    <!-- 安装来源 -->
+    <string name="section_install_source">■ 安装来源</string>
+    <string name="install_source_note">用于验证 SpoofInstaller。显示本应用通过 API 看到的安装来源。如果模块替换了查询的返回值，这里显示的值会随之改变。installing 是实际执行安装的应用，initiating 是发起安装的应用，originating 是 APK 的来源。</string>
+    <string name="install_source_api30">详细信息 (getInstallSourceInfo) 在 Android 11 及以上版本显示</string>
 </resources>

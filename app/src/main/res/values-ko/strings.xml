@@ -75,4 +75,8 @@
     <string name="toggle_swl_add">잠금 화면 표시 켜기</string>
     <string name="toggle_swl_remove">잠금 화면 표시 끄기</string>
     <string name="swl_note">이 앱 자체가 잠금 화면 표시를 켠 상태에서, 모듈에서 "표시 안 함"으로 설정했을 때 잠금 화면 위에 나타나지 않으면 성공.</string>
+    <!-- 설치 출처 -->
+    <string name="section_install_source">■ 설치 출처</string>
+    <string name="install_source_note">SpoofInstaller 확인용. 이 앱이 API를 통해 보는 설치 출처를 표시합니다. 모듈이 조회 응답을 바꾸면 여기의 값이 바뀝니다. installing은 실제로 설치한 앱, initiating은 설치를 시작한 앱, originating은 APK의 출처입니다.</string>
+    <string name="install_source_api30">자세한 내용 (getInstallSourceInfo)은 Android 11 이상에서 표시됩니다</string>
 </resources>

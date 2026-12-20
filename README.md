@@ -1,137 +1,119 @@
 # ModuleTestTarget
 
-日本語 | [English](#moduletesttarget-english)
+## v0.8.5 の変更点
+- スクリーンショット検知テストを追加 (Android 14+):
+  公式コールバックで検知した回数を表示する。
+  Asrish「許可する」で回数が増えなければ、検知も止まっている
+- フルスクリーンキーボードのテスト入力欄と imeOptions の
+  読み出しを追加 (v0.8.1)
 
-Asrishの動作確認用アプリ。通常のAndroid
-アプリです。スコープにこのアプリを指定して、
-モジュール側の設定がどう効くかを数値と見た目で確認する。
+## v0.8.0 の変更点
+- 「インストール元」セクションを追加 (画面の一番下)。
+  SpoofInstaller の確認用。このアプリ自身が API 経由で見る
+  インストール元を表示する: 旧 API の getInstallerPackageName と、
+  API 30 以降の getInstallSourceInfo の installing / initiating /
+  originating の3値。モジュールが問い合わせへの返答を差し替えれば、
+  ここの値が変わる
+- 文字列は 11 言語分すべてに追加済み (3 キー追加)
+
+## v0.3.0 の変更点
+- 状態表示に「ロック画面表示 (FLAG_SHOW_WHEN_LOCKED)」と
+  「画面ロック中 (キーロック状態)」の2行を追加 (FLAG_SECURE の次の行)。
+  Asrish のロック画面表示 (showWhenLocked) 機能の確認用。
+  このアプリを開いたまま画面をロックして、ロック画面の上にこの画面が
+  見えていて、両方の行が ON になっていれば成功。
+  文字列は 11 言語分すべてに追加済み (計 35 キー)
+
+## v0.2.1 の変更点
+- 状態表示に「最小幅 (smallestScreenWidthDp)」を追加
+  (画面 dp の次の行)。Asrish v0.8.0 の最小幅機能の確認用。
+  文字列は 11 言語分すべてに追加済み (計 33 キー)
+
+## v0.2.0 の変更点
+- 多言語対応: UI の全文字列をリソース化し、Asrish の言語設定と
+  同じ 11 言語分を用意した
+  (デフォルト=日本語 / values-ja / values-en / values-zh-rCN /
+  values-zh-rTW / values-ko / values-es / values-fr / values-de /
+  values-ru / values-ar)
+- テキストサンプルの先頭に、現在の言語で表示される
+  「言語テスト用の文」を追加。Asrish で言語を変えてこのアプリを
+  起動し直すと、見出し・状態表示・ボタンまでその言語に切り替わる
+- 状態表示・通知の文もリソース化したので、ロケール表示だけでなく
+  画面全体で切り替えを確認できる
+- あいうえお / EN / KO / ZH のサンプル文はグリフ確認用として
+  固定表示のまま
+
+## v0.1.3 の変更点
+- 音声テストを追加: 「テスト音を出す」ボタンでメディア音量
+  (STREAM_MUSIC) のビープ音を 2 秒鳴らす (ToneGenerator 使用)。
+  Asrish のミュート機能の確認用
+
+## v0.1.2 の変更点
+- テーマ対応を追加: 端末のダークモードに追従する
+  (values / values-night の Theme.TestTarget)。
+  ダーク側の背景は AMOLED 向けの純黒 (#000000)、文字は純白ベース。
+  状態表示ボックスの背景も色リソース化して連動させた
+- タイトルがステータスバーと重なる問題を修正
+  (バー分の余白を入れるようにした)
+- バージョン表記をアプリの実バージョンから取るよう変更
+  (v0.1.1 で表記だけ v0.1 のまま残っていたため)
+
+## v0.1.1 の変更点
+- 画面を縦固定にした (android:screenOrientation="portrait")。
+  テストの的として表示条件を一定にするため
+
+LSPosed モジュール (Asrish / ForceAutoRotate / HyperTranslator など) の
+動作確認用ターゲットアプリ。通常の Android アプリで、モジュールではない。
+スコープにこのアプリを指定して、モジュール側の設定がどう効くかを
+数値と見た目で確認するために使う。
 
 - パッケージ名: com.overnight.testtarget
-- 現在の版: v0.6.0 (versionCode 11)
 - 依存ライブラリなし (Android 標準 API のみ)
-- 画面は縦固定、UI は 11 言語対応、ダークテーマは AMOLED 純黒
-
-## スクリーンショット
-メイン画面 (左: 日本語 / 右: 英語)
-
-<p>
-<img src="docs/images/main-ja.png" width="300" alt="メイン画面 (日本語)">
-<img src="docs/images/main-en.png" width="300" alt="メイン画面 (英語)">
-</p>
 
 ## 画面の内容
 
 ### 現在の状態 (0.5 秒ごとに自動更新)
-向き、画面サイズ (px / dp)、density、フォント倍率、ロケール、
-画面の表示継続時間、FLAG_SECURE の有無、ロック画面表示フラグと
-画面ロック状態、最小幅 (smallestScreenWidthDp)。
+- 向き (縦 / 横)
+- 画面サイズ (px と dp)
+- density (dpi と倍率)
+- フォント倍率
+- ロケール
+- この画面の表示継続時間 (画面点灯維持の確認用)
+- FLAG_SECURE の有無
+- ロック画面表示フラグ (FLAG_SHOW_WHEN_LOCKED) の有無と、現在の画面ロック状態
+
+→ 画面回転、フルスクリーン、フォント倍率、アプリ別言語などの確認に。
+ロック画面表示は、開いたままロックして上記の2行で判定する。
 
 ### スクリーンショット制御テスト
-FLAG_SECURE の ON / OFF トグル。モジュールで「許可する /
-禁止する」を切り替えた結果が撮れるかどうかで判定できる。
+FLAG_SECURE の ON / OFF トグル。
+
+- ON のとき通常はスクリーンショット不可
+  → モジュールで「許可する」にして撮れるようになれば成功
+- OFF のとき通常は撮影可能
+  → モジュールで「禁止する」にして撮れなくなれば成功
 
 ### テキストサンプル
-12 / 16 / 20 / 28sp の日本語と、英・韓・中の文。フォント倍率・
-DPI の見え方、翻訳モジュールの確認に。
+12sp / 16sp / 20sp / 28sp の日本語と、英・韓・中の 1 文ずつ。
+
+→ フォント倍率・DPI の見え方、翻訳モジュールの確認に。
 
 ### 通知テスト
-テスト通知の投稿ボタン (5 種) と、最後に投稿された通知の
-読み戻し (flags / defaults / sound)。通知系モジュールの
-設定が投稿にどう反映されたかで判定できる。
+テスト通知を 1 件出すボタン (初回は通知許可ダイアログが出る)。
 
-### レイアウト方向テスト
-設定の方向とルート View の方向の読み出し + START / END の
-目印。RTL 言語 + Force LTR の確認に。
+→ 通知系機能の確認に。
 
-### クリップボードテスト
-入力欄 + コピーボタン + 読み取りボタン + 結果表示 (has / text)。
-読み取りはボタン押下時のみ。クリップボード読み取りブロックの
-確認に。
+### インストール元
+このアプリ自身が API 経由で見るインストール元の表示。
+getInstallerPackageName (旧 API) と、API 30 以降の
+getInstallSourceInfo の installing / initiating / originating。
 
-### 音声テスト
-テスト音を出すボタン (メディア音量でビープ音 2 秒)。
-ミュート機能の確認に。
-
-## 変更履歴
-- v0.6.0: クリップボードテスト節を追加
-- v0.5.0: レイアウト方向テスト節を追加
-- v0.4.0: 通知テストを拡張 (投稿ボタン 5 種 + 通知の読み戻し)
+→ インストール元の返答を差し替えるモジュール (SpoofInstaller) の確認に。
 
 ## 免責事項
-使用は自己責任でお願いします。
-本アプリの使用によって生じた不具合・損害に
+本アプリは無保証で提供されます。使用は自己責任で
+お願いします。本アプリの使用によって生じた不具合・損害に
 ついて、作者は責任を負いません。
 
-## ライセンス
-Apache License 2.0
-
----
-
-# ModuleTestTarget (English)
-
-[日本語](#moduletesttarget) | English
-
-A target app for verifying Asrish. A plain Android app,
-not a module. Scope this app in a module and check, in numbers
-and on screen, what the module's settings actually do to it.
-
-- Package: com.overnight.testtarget
-- Current version: v0.6.0 (versionCode 11)
-- No dependencies (Android standard APIs only)
-- Portrait-locked, UI in 11 languages, AMOLED pure-black dark theme
-
-## Screenshots
-The main screen (left: Japanese / right: English)
-
-<p>
-<img src="docs/images/main-ja.png" width="300" alt="Main screen (Japanese)">
-<img src="docs/images/main-en.png" width="300" alt="Main screen (English)">
-</p>
-
-## What it shows
-
-### Live state (auto-refresh every 0.5 s)
-Orientation, screen size (px / dp), density, font scale, locale,
-screen-on duration, FLAG_SECURE, show-when-locked flag and
-keyguard state, smallest width (smallestScreenWidthDp).
-
-### Screenshot control test
-FLAG_SECURE on/off toggle — check whether screenshots can or
-cannot be taken after the module changes the setting.
-
-### Text samples
-Japanese at 12 / 16 / 20 / 28sp plus one sentence each in
-English, Korean and Chinese — for font scale, DPI and
-translation checks.
-
-### Notification test
-Five post buttons plus a readback of the last posted
-notification (flags / defaults / sound) — for checking what a
-notification module did to the post.
-
-### Layout direction test
-Configuration direction and root-view direction readouts plus
-START / END markers — for RTL language + force-LTR checks.
-
-### Clipboard test
-Input field + copy / read buttons + result readout (has / text).
-Reads only when the button is pressed — for checking clipboard
-read blocking.
-
-### Sound test
-A button that plays a 2-second beep on the media stream —
-for mute checks.
-
-## Changelog
-- v0.6.0: added the clipboard test section
-- v0.5.0: added the layout direction test section
-- v0.4.0: expanded the notification test (5 post buttons +
-  notification readback)
-
-## Disclaimer
-This app is provided "as is", without any warranty. Use it
-at your own risk. The author takes no responsibility for any
-damage or malfunction caused by using this app.
-
-## License
-Apache License 2.0
+## ライセンス・出典
+- 本プロジェクトのコードはすべて自前実装で、外部ライブラリへの依存はない

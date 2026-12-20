@@ -19,6 +19,7 @@ import android.os.SystemClock
 import android.view.Surface
 import android.view.View
 import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -52,6 +53,14 @@ import java.util.Locale
  * - クリップボード: テキストのコピーと読み取り結果 (has / text) の表示
  *   (クリップボード読み取りブロックの確認用。読み取りはボタン押下時のみ
  *   行う。定期的に読むと OS の貼り付け通知がうるさいため)
+ * - 全画面キーボード: extract UI を禁止しない入力欄と imeOptions の
+ *   読み出し (全画面キーボード無効化の確認用。横画面でタップすると
+ *   対応キーボードでは画面全体が入力欄＋キーボードになる)
+ * - インストール元: このアプリ自身が API 経由で見るインストール元の
+ *   表示 (SpoofInstaller の確認用。getInstallerPackageName の旧 API と、
+ *   API 30 以降の getInstallSourceInfo の installing / initiating /
+ *   originating の3値を出す。モジュールが問い合わせへの返答を
+ *   差し替えれば、ここの値が変わる)
  */
 class MainActivity : Activity() {
 
@@ -61,6 +70,10 @@ class MainActivity : Activity() {
     private lateinit var layoutDirectionText: TextView
     private lateinit var clipboardStateText: TextView
     private lateinit var clipboardInput: EditText
+    private lateinit var installSourceText: TextView
+    private lateinit var captureDetectText: TextView
+    private var captureCount = 0
+    private var captureCallback: Activity.ScreenCaptureCallback? = null
     private lateinit var rootContent: View
     private var lastPosted: Notification? = null
     private var lastKindLabel: String? = null
@@ -88,6 +101,7 @@ class MainActivity : Activity() {
         clipboardStateText = findViewById(R.id.clipboardStateText)
         clipboardInput = findViewById(R.id.clipboardInput)
         clipboardStateText.text = getString(R.string.clipboard_state_none)
+        installSourceText = findViewById(R.id.installSourceText)
 
         // バージョン表記は実物から取る (表記だけ古くなる事故防止)
         val versionName = try {
@@ -165,6 +179,30 @@ class MainActivity : Activity() {
             readClipboard()
         }
 
+        // 全画面キーボードテスト: extract UI を禁止するフラグを明示的に
+        // 外し、全画面キーボードを要求する側に倒す。モジュールが
+        // IME_FLAG_NO_FULLSCREEN 等を付け足せば、読み出しの値が変わる。
+        val keyboardInput = findViewById<EditText>(R.id.fullscreenKeyboardInput)
+        keyboardInput.imeOptions = keyboardInput.imeOptions and
+            EditorInfo.IME_FLAG_NO_FULLSCREEN.inv() and
+            EditorInfo.IME_FLAG_NO_EXTRACT_UI.inv()
+        findViewById<TextView>(R.id.keyboardStateText).text =
+            "imeOptions: 0x" + Integer.toHexString(keyboardInput.imeOptions) +
+                "\nNO_FULLSCREEN: " +
+                ((keyboardInput.imeOptions and EditorInfo.IME_FLAG_NO_FULLSCREEN) != 0) +
+                "\nNO_EXTRACT_UI: " +
+                ((keyboardInput.imeOptions and EditorInfo.IME_FLAG_NO_EXTRACT_UI) != 0)
+
+        // スクリーンショット検知テスト (Android 14+): 登録には
+        // DETECT_SCREEN_CAPTURE 権限の宣言が必須 (無いと
+        // SecurityException。v0.8.2/v0.8.3 の宣言漏れが原因だった)。
+        // 登録は onResume、解除は onPause で行う。検知回数は
+        // プロセス内で保持する。
+        captureDetectText = findViewById(R.id.captureDetectText)
+        if (Build.VERSION.SDK_INT < 34) {
+            captureDetectText.text = "screen capture callback: API 34+ only"
+        }
+
         updateStatus()
     }
 
@@ -179,12 +217,36 @@ class MainActivity : Activity() {
         isResumed = true
         resumedAt = SystemClock.elapsedRealtime()
         handler.post(ticker)
+        if (Build.VERSION.SDK_INT >= 34 && captureCallback == null) {
+            val callback = Activity.ScreenCaptureCallback {
+                captureCount++
+                captureDetectText.text = "screen capture detected: $captureCount"
+            }
+            try {
+                registerScreenCaptureCallback(mainExecutor, callback)
+                captureCallback = callback
+                captureDetectText.text = "screen capture detected: $captureCount"
+            } catch (t: Throwable) {
+                captureDetectText.text =
+                    "screen capture callback: ${t.javaClass.simpleName}"
+            }
+        }
     }
 
     override fun onPause() {
         super.onPause()
         isResumed = false
         handler.removeCallbacks(ticker)
+        if (Build.VERSION.SDK_INT >= 34) {
+            captureCallback?.let {
+                try {
+                    unregisterScreenCaptureCallback(it)
+                } catch (t: Throwable) {
+                    // モジュールが登録を止めている場合は未登録扱いになる
+                }
+            }
+            captureCallback = null
+        }
     }
 
     private fun updateStatus() {
@@ -303,6 +365,31 @@ class MainActivity : Activity() {
             append(
                 getString(R.string.status_layout_root, dirLabel(rootContent.layoutDirection))
             )
+        }
+
+        // インストール元の読み出し (SpoofInstaller の物差し)。
+        // 旧 API と新 API の両方を出す。モジュールがどちらか片方だけを
+        // 差し替える実装でも、食い違いとして見えるようにするため。
+        installSourceText.text = buildString {
+            val legacy = try {
+                @Suppress("DEPRECATION")
+                packageManager.getInstallerPackageName(packageName)
+            } catch (t: Throwable) {
+                null
+            }
+            appendLine("getInstallerPackageName: " + (legacy ?: "-"))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                val info = try {
+                    packageManager.getInstallSourceInfo(packageName)
+                } catch (t: Throwable) {
+                    null
+                }
+                appendLine("installing: " + (info?.installingPackageName ?: "-"))
+                appendLine("initiating: " + (info?.initiatingPackageName ?: "-"))
+                append("originating: " + (info?.originatingPackageName ?: "-"))
+            } else {
+                append(getString(R.string.install_source_api30))
+            }
         }
     }
 

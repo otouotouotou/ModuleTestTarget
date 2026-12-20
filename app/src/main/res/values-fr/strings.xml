@@ -75,4 +75,8 @@
     <string name="toggle_swl_add">Activer l\'affichage sur l\'écran de verrouillage</string>
     <string name="toggle_swl_remove">Désactiver l\'affichage sur l\'écran de verrouillage</string>
     <string name="swl_note">Avec l\'affichage sur l\'écran de verrouillage activé dans cette application elle-même, succès si un module réglé sur « Ne pas afficher » le garde hors de l\'écran de verrouillage.</string>
+    <!-- Source d'installation -->
+    <string name="section_install_source">■ Source d\'installation</string>
+    <string name="install_source_note">Pour vérifier SpoofInstaller. Affiche la source d\'installation que cette application voit via l\'API. Si un module modifie la réponse, les valeurs changent ici. installing est l\'application qui a effectué l\'installation, initiating celle qui l\'a lancée, originating la provenance de l\'APK.</string>
+    <string name="install_source_api30">Les détails (getInstallSourceInfo) s\'affichent sous Android 11 ou version ultérieure</string>
 </resources>

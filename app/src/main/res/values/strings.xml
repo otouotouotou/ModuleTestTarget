@@ -75,4 +75,11 @@
     <string name="toggle_swl_add">ロック画面表示を有効にする</string>
     <string name="toggle_swl_remove">ロック画面表示を無効にする</string>
     <string name="swl_note">このアプリ自身がロック画面表示を有効にした状態で、モジュールで「表示しない」にして、ロック画面の上に出なくなれば成功。</string>
+    <!-- インストール元 -->
+    <string name="section_install_source">■ インストール元</string>
+    <string name="install_source_note">SpoofInstaller の確認用。このアプリ自身が API 経由で見るインストール元を表示する。モジュールが問い合わせへの返答を差し替えれば、ここの値が変わる。installing は実際にインストールしたアプリ、initiating はインストールを開始したアプリ、originating は APK の出所。</string>
+    <string name="install_source_api30">詳細 (getInstallSourceInfo) は Android 11 以降で表示</string>
+    <string name="section_keyboard">■ 全画面キーボードテスト</string>
+    <string name="keyboard_hint">タップして入力</string>
+    <string name="keyboard_note">この入力欄は全画面キーボード (extract UI) を禁止していない。横画面でタップすると、対応キーボードでは画面全体が入力欄＋キーボードになる。全画面キーボード無効化の確認用。</string>
 </resources>

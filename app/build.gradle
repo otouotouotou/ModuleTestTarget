@@ -11,8 +11,8 @@ android {
         applicationId 'com.overnight.testtarget'
         minSdk 27
         targetSdk 35
-        versionCode 12
-        versionName '0.7.0'
+        versionCode 18
+        versionName '0.8.5'
     }
 
     buildTypes {
@@ -37,3 +37,4 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
 // 依存ライブラリなし (Android 標準 API のみで動作するテスト用アプリ)
 dependencies {
 }
+tasks.register('prepareKotlinBuildScriptModel') {}

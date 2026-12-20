@@ -75,4 +75,8 @@
     <string name="toggle_swl_add">تفعيل الإظهار على شاشة القفل</string>
     <string name="toggle_swl_remove">تعطيل الإظهار على شاشة القفل</string>
     <string name="swl_note">مع تفعيل الإظهار على شاشة القفل في هذا التطبيق نفسه، ينجح الاختبار إذا منعت وحدة مضبوطة على عدم الإظهار ظهوره على شاشة القفل.</string>
+    <!-- مصدر التثبيت -->
+    <string name="section_install_source">■ مصدر التثبيت</string>
+    <string name="install_source_note">للتحقق من SpoofInstaller. يعرض مصدر التثبيت الذي يراه هذا التطبيق عبر API. إذا غيّرت وحدة ما إجابة الاستعلام، تتغير القيم هنا. installing هو التطبيق الذي نفّذ التثبيت، وinitiating هو الذي بدأه، وoriginating هو مصدر ملف APK.</string>
+    <string name="install_source_api30">تُعرض التفاصيل (getInstallSourceInfo) على Android 11 والأحدث</string>
 </resources>

@@ -75,4 +75,8 @@
     <string name="toggle_swl_add">Activar mostrar en pantalla de bloqueo</string>
     <string name="toggle_swl_remove">Desactivar mostrar en pantalla de bloqueo</string>
     <string name="swl_note">Con la visualización en pantalla de bloqueo activada en esta propia app, éxito si un módulo en "No mostrar" la mantiene fuera de la pantalla de bloqueo.</string>
+    <!-- Fuente de instalación -->
+    <string name="section_install_source">■ Fuente de instalación</string>
+    <string name="install_source_note">Para verificar SpoofInstaller. Muestra la fuente de instalación que esta app ve a través de la API. Si un módulo cambia la respuesta, los valores aquí cambian. installing es la app que realizó la instalación, initiating es la que la inició y originating es el origen del APK.</string>
+    <string name="install_source_api30">Los detalles (getInstallSourceInfo) se muestran en Android 11 y versiones posteriores</string>
 </resources>
